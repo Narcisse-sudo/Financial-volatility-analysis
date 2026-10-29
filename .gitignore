@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info/
+build/
+dist/
+
+# Environnements virtuels
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Données : brutes figées dans data/raw (CSV journaliers versionnés), dérivées régénérables
+data/processed/*
+!data/processed/.gitkeep
+# Données haute fréquence trop lourdes pour Git
+data/raw/**/*.parquet
+*.h5
+
+# Énoncé, articles et documents sous droits
+*.pdf
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
