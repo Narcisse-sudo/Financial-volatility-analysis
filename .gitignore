@@ -11,12 +11,8 @@ dist/
 # Jupyter
 .ipynb_checkpoints/
 
-# Données : brutes figées dans data/raw (CSV journaliers versionnés), dérivées régénérables
-data/processed/*
-!data/processed/.gitkeep
-# Données haute fréquence trop lourdes pour Git
-data/raw/**/*.parquet
-*.h5
+# Données haute fréquence : à télécharger avec download_bitcoin (notebook 02 du sujet 3)
+data/raw/*.csv.gz
 
 # Énoncé, articles et documents sous droits
 *.pdf

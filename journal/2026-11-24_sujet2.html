@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Avancement du projet - 24/11/2026</title>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h2>Avancement du projet - 24/11/2026</h2>
+
+<h3>Sujet 2 : estimation de la volatilité et gestion du risque (option 1)</h3>
+
+<h4>Données</h4>
+
+<p>J'ai choisi le S&amp;P 500 sur la période 2005-2024 (environ 5 000 jours), pour avoir des crises comme 2008 et 2020. J'ai calculé les log-rendements et les pertes, puis j'ai séparé les données en deux : 2005-2019 pour l'estimation et 2020-2024 pour tester les prévisions.</p>
+
+<h4>Analyse exploratoire</h4>
+
+<p>Graphiques des prix et des rendements, statistiques descriptives, ACF, test de Ljung-Box et QQ-plot. Les rendements ont des queues épaisses (kurtosis de 16), plus de grosses baisses que de grosses hausses, et une volatilité qui dépend du passé. Une VaR calculée avec une loi normale sous-estime les pertes extrêmes.</p>
+
+<h4>Question (a)</h4>
+
+<p>J'ai résumé les quatre méthodes vues en cours (paramétrique, non paramétrique, théorie des valeurs extrêmes et modèles GARCH), avec pour chacune les formules, les hypothèses et les diagnostics possibles.</p>
+
+<h4>Question (b) : théorie des valeurs extrêmes</h4>
+
+<p>J'ai choisi le seuil avec le graphique des excès moyens et la stabilité des paramètres, et j'ai retenu \(u = 0{,}01\) (perte de 1 %). La loi de Pareto généralisée s'ajuste bien aux pertes, avec \(\hat\xi \approx 0{,}17\), donc une queue épaisse. J'en ai déduit la VaR et l'expected shortfall, par exemple une VaR à 1 % de 3,57 %. L'estimateur de Hill donnait des valeurs peu réalistes à ce seuil, j'ai donc gardé la GPD.</p>
+
+<h4>Question (b) : modèle GARCH</h4>
+
+<p>J'ai codé moi-même l'estimation d'un GARCH(1,1) par maximum de vraisemblance, et j'ai vérifié les résultats avec le package <em>arch</em>. Le modèle décrit bien les périodes calmes et agitées (persistance \(\hat\alpha + \hat\beta \approx 0{,}98\)), mais les résidus ne sont pas normaux. J'ai donc aussi estimé un GARCH avec loi de Student (\(\hat\nu \approx 5\)), qui est nettement meilleur selon l'AIC.</p>
+
+<h4>Question (c) : évaluation des prévisions sur 2020-2024</h4>
+
+<p>Pour la volatilité, le GARCH est bien meilleur qu'une volatilité constante et le test de Mincer-Zarnowitz ne détecte pas de biais. Pour la VaR à 1 %, j'ai fait un backtesting avec les tests de Kupiec et de Christoffersen. La TVE a le bon nombre de dépassements, mais 12 des 16 arrivent pendant deux crises (février-avril 2020 et printemps 2022). Le GARCH a des dépassements bien répartis dans le temps, mais trop nombreux. J'en conclus que la TVE mesure bien la taille des pertes extrêmes et que le GARCH suit mieux les crises. Les deux méthodes sont complémentaires.</p>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Avancement du projet - 12/11/2026</title>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h2>Avancement du projet - 12/11/2026</h2>
+
+<h3>Sujet 1 : effet du COVID sur la volatilité</h3>
+
+<h4>Données</h4>
+
+<p>J'ai choisi de comparer l'Europe et l'Asie avec le CAC 40 et le Nikkei 225, sur la période 2015-2024. Les prix de clôture journaliers ont été téléchargés sur Yahoo Finance.</p>
+
+<h4>Préparation</h4>
+
+<p>Les deux marchés n'ont pas les mêmes jours fériés, donc il y avait des valeurs manquantes (40 pour le CAC 40 et 155 pour le Nikkei). Je les ai supprimées séparément pour chaque indice, puis j'ai calculé les log-rendements.</p>
+
+<h4>Analyse exploratoire</h4>
+
+<p>Graphiques des prix et des rendements, statistiques descriptives sur 2015-2019 et 2020-2024, test de Jarque-Bera, ACF des rendements et des rendements au carré et test de Ljung-Box. Les rendements ne sont pas normaux (kurtosis élevée) et ils sont presque non corrélés, mais les rendements au carré sont fortement autocorrélés. On ne peut donc pas utiliser le test classique pour données i.i.d.</p>
+
+<h4>Question (i) : 2015-2019 contre 2020-2024</h4>
+
+<p>J'ai comparé la moyenne des rendements au carré entre les deux périodes, en remplaçant la variance par la variance de long terme (noyau de Bartlett). Avec le test classique, la hausse de volatilité du CAC 40 serait significative (\(p = 0{,}007\)), mais avec la variance de long terme elle ne l'est plus (\(p = 0{,}11\) pour \(q = 10\)). Pour le Nikkei, la différence n'est pas significative. J'ai aussi regardé l'effet du choix de \(q\) sur les \(p\)-valeurs.</p>
+
+<h4>Question (ii) : CAC 40 contre Nikkei sur une même période</h4>
+
+<p>Comme les deux indices sont observés les mêmes jours, leurs rendements au carré sont corrélés. J'ai donc gardé les dates communes et fait un test apparié sur la différence \(D_t\) entre les rendements au carré du CAC 40 et du Nikkei. Sur 2015-2019, le Nikkei est significativement plus volatil que le CAC 40 (\(p = 0{,}002\)). Sur 2020-2024, la différence n'est plus significative (\(p = 0{,}50\)). Ces résultats ne changent pas selon la valeur de \(q\).</p>
+
+</body>
+</html>
